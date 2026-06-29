@@ -1,0 +1,92 @@
+[
+  {
+    "city": "Mumbai",
+    "airport": "Chhatrapati Shivaji Maharaj International Airport",
+    "code": "BOM",
+    "country": "India"
+  },
+  {
+    "city": "Delhi",
+    "airport": "Indira Gandhi International Airport",
+    "code": "DEL",
+    "country": "India"
+  },
+  {
+    "city": "Bengaluru",
+    "airport": "Kempegowda International Airport",
+    "code": "BLR",
+    "country": "India"
+  },
+  {
+    "city": "Hyderabad",
+    "airport": "Rajiv Gandhi International Airport",
+    "code": "HYD",
+    "country": "India"
+  },
+  {
+    "city": "Chennai",
+    "airport": "Chennai International Airport",
+    "code": "MAA",
+    "country": "India"
+  },
+  {
+    "city": "Kolkata",
+    "airport": "Netaji Subhas Chandra Bose International Airport",
+    "code": "CCU",
+    "country": "India"
+  },
+  {
+    "city": "Pune",
+    "airport": "Pune Airport",
+    "code": "PNQ",
+    "country": "India"
+  },
+  {
+    "city": "Ahmedabad",
+    "airport": "Sardar Vallabhbhai Patel International Airport",
+    "code": "AMD",
+    "country": "India"
+  },
+  {
+    "city": "Goa",
+    "airport": "Manohar International Airport",
+    "code": "GOX",
+    "country": "India"
+  },
+  {
+    "city": "Jaipur",
+    "airport": "Jaipur International Airport",
+    "code": "JAI",
+    "country": "India"
+  },
+  {
+    "city": "Nashik",
+    "airport": "Nashik Airport",
+    "code": "ISK",
+    "country": "India"
+  },
+  {
+    "city": "Dubai",
+    "airport": "Dubai International Airport",
+    "code": "DXB",
+    "country": "UAE"
+  },
+  {
+    "city": "Singapore",
+    "airport": "Singapore Changi Airport",
+    "code": "SIN",
+    "country": "Singapore"
+  },
+  {
+    "city": "London",
+    "airport": "Heathrow Airport",
+    "code": "LHR",
+    "country": "United Kingdom"
+  },
+  {
+    "city": "New York",
+    "airport": "John F. Kennedy International Airport",
+    "code": "JFK",
+    "country": "USA"
+  }
+]

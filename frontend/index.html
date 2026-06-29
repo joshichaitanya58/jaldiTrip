@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JaldiTrip - Flights, Hotels, Trains, Buses and Packages</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm py-2">
+        <div class="container">
+            <a class="brand" href="/">Jaldi<span>Trip</span></a>
+            <button class="navbar-toggler border-0 shadow-none px-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-3 gap-lg-4 fw-medium">
+                    <li class="nav-item"><a class="nav-link text-dark px-0" href="#offers">Offers</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark px-0" href="#destinations">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark px-0" href="/pages/search.html">Search</a></li>
+                    <li class="nav-item hidden" data-admin-only><a class="nav-link text-dark px-0" href="/pages/admin.html">Admin</a></li>
+                    <li class="nav-item hidden" data-user-only>
+                        <div class="dropdown">
+                            <a class="nav-link p-0 d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm border border-white" style="width: 42px; height: 42px; font-size: 1.2rem; background-color: #fff7ed; color: #ea580c;" id="navProfileInitial" title="Profile">U</div>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 rounded-4 py-2">
+                                <li><a class="dropdown-item fw-medium py-2 px-4" href="/pages/dashboard.html"><i class="bi bi-person-workspace text-orange me-2"></i>My Dashboard</a></li>
+                                <li><hr class="dropdown-divider opacity-25"></li>
+                                <li><button class="dropdown-item text-danger fw-medium py-2 px-4" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item" data-guest-only><a class="btn btn-outline-dark rounded-pill px-4 fw-semibold" href="/pages/login.html">Login</a></li>
+                    <li class="nav-item" data-guest-only><a class="btn btn-orange rounded-pill px-4 fw-semibold shadow-sm" href="/pages/signup.html">Signup</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container position-relative z-2">
+            <div class="row">
+                <div class="col-lg-8 col-xl-7">
+                    <span class="eyebrow bg-white text-orange shadow-sm mb-3"><i class="bi bi-stars me-1"></i> Fast travel booking for India</span>
+                    <h1 class="display-4 fw-bold text-white mt-2 mb-4" style="letter-spacing: -1px; line-height: 1.1;">
+                        Plan the trip. <br><span class="text-orange">Book the essentials.</span> <br>Travel lighter.
+                    </h1>
+                    <p class="lead text-white opacity-75 mb-4" style="max-width: 600px; font-size: 1.15rem;">
+                        Search flights, trains, buses, hotels and packages from one clean place. Dashboards unlock booking history, wallet, support, rewards and admin tools by role.
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                        <a class="btn btn-orange btn-lg rounded-pill px-4 fw-bold shadow-lg" href="#search"><i class="bi bi-search me-2"></i>Start Searching</a>
+                        <a class="btn btn-light btn-lg rounded-pill px-4 fw-bold text-dark shadow-sm" href="/pages/signup.html"><i class="bi bi-person-plus me-2"></i>Create Account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="travel-scene" aria-hidden="true"></div>
+    </header>
+
+    <main>
+        <section class="search-shell" id="search">
+            <div class="container">
+                <div class="search-card">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+                        <div class="w-100">
+                            <div class="category-tabs mb-2" role="tablist" aria-label="Travel categories">
+                                <button class="active" data-category="flights" role="tab"><i class="bi bi-airplane"></i> Flights</button>
+                                <button data-category="trains" role="tab"><i class="bi bi-train-front"></i> Trains</button>
+                                <button data-category="buses" role="tab"><i class="bi bi-bus-front"></i> Buses</button>
+                                <button data-category="hotels" role="tab"><i class="bi bi-building"></i> Hotels</button>
+                                <button data-category="packages" role="tab"><i class="bi bi-suitcase"></i> Packages</button>
+                            </div>
+                            <div class="trip-type d-flex gap-2 mt-2" role="radiogroup" aria-label="Trip type">
+                                <button type="button" class="btn btn-line active" data-trip="oneway">One-way</button>
+                                <button type="button" class="btn btn-line" data-trip="return">Round-trip</button>
+                                <button type="button" class="btn btn-line" data-trip="multi">Multi-city</button>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-0 ms-md-3 text-nowrap" id="homeSearchTitle">Search flights</h5>
+                    </div>
+
+                    <form class="row g-3 align-items-end" id="homeSearchForm">
+                        <input type="hidden" id="homeTripType" name="tripType" value="oneway">
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label" for="homeFrom">From</label>
+                            <select class="form-select choices-input" id="homeFrom" required>
+                                <option value="" disabled selected>Select origin city</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label" for="homeTo">To</label>
+                            <select class="form-select choices-input" id="homeTo" required>
+                                <option value="" disabled selected>Select destination</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <label class="form-label" for="homeDate">Depart</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar-event"></i></span>
+                                <input class="form-control border-start-0" type="date" id="homeDate" required>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4" id="homeReturnCol">
+                            <label class="form-label" for="homeReturnDate">Return <small class="text-muted fw-normal">(optional)</small></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar2-range"></i></span>
+                                <input class="form-control border-start-0" type="date" id="homeReturnDate">
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <label class="form-label" for="homeTravelers">Travelers</label>
+                            <input class="form-control" type="number" id="homeTravelers" min="1" value="1">
+                        </div>
+
+                        <div class="col-lg-2 col-md-4" id="homeTrainClassCol" style="display: none;">
+                            <label class="form-label" for="homeTrainClass">Class</label>
+                            <select class="form-select" id="homeTrainClass">
+                                <option value="">All classes</option>
+                                <option value="1A">1st AC (1A)</option>
+                                <option value="2A">2nd AC (2A)</option>
+                                <option value="3A">3rd AC (3A)</option>
+                                <option value="CC">AC Chair Car (CC)</option>
+                                <option value="SL">Sleeper (SL)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-2 col-md-4" id="homeThemeCol" style="display: none;">
+                            <label class="form-label" for="homeTheme">Theme</label>
+                            <select class="form-select" id="homeTheme">
+                                <option value="">All themes</option>
+                                <option value="Beach">Beach</option>
+                                <option value="Family">Family</option>
+                                <option value="Honeymoon">Honeymoon</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Holiday">Holiday</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-2 col-md-4">
+                            <label class="form-label" for="homeMaxPrice">Max Budget</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0">₹</span>
+                                <input class="form-control border-start-0" type="number" id="homeMaxPrice" placeholder="No limit">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-3 ms-auto">
+                            <button class="btn btn-orange w-100 py-2" type="submit"><i class="bi bi-search me-2"></i> Find deals</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="offers">
+            <div class="container">
+                <span class="eyebrow">Featured Offers</span>
+                <h2 class="section-title mt-2">Deals worth checking before you book</h2>
+                <div class="row g-4 mt-4">
+                    <!-- Flight Offer -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 shadow-sm border-0 tilt-card-dynamic">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                        <i class="bi bi-airplane fs-4"></i>
+                                    </div>
+                                    <h5 class="ms-3 mb-0 fw-bold">Flight Sale</h5>
+                                </div>
+                                <p class="text-muted flex-grow-1">Use code <strong class="text-dark">JALDI30</strong> for instant savings on domestic flight bookings.</p>
+                                <div class="mt-auto pt-3">
+                                    <div class="text-primary fw-bold fs-4 mb-3">Up to 30% off</div>
+                                    <a href="/pages/search.html?type=flights" class="btn btn-outline-primary w-100 fw-semibold">View Deals</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hotel Offer -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 shadow-sm border-0 tilt-card-dynamic">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-success-subtle text-success rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                        <i class="bi bi-building fs-4"></i>
+                                    </div>
+                                    <h5 class="ms-3 mb-0 fw-bold">Hotel Weekend</h5>
+                                </div>
+                                <p class="text-muted flex-grow-1">Premium hotels with breakfast included and easy cancellation policies.</p>
+                                <div class="mt-auto pt-3">
+                                    <div class="text-success fw-bold fs-4 mb-3">From ₹3,299</div>
+                                    <a href="/pages/search.html?type=hotels" class="btn btn-outline-success w-100 fw-semibold">Find Stays</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Package Offer -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 shadow-sm border-0 tilt-card-dynamic">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-warning-subtle text-warning rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                        <i class="bi bi-suitcase fs-4"></i>
+                                    </div>
+                                    <h5 class="ms-3 mb-0 fw-bold">Holiday Combo</h5>
+                                </div>
+                                <p class="text-muted flex-grow-1">All-inclusive packages with transfers, hotels, and expert itinerary support.</p>
+                                <div class="mt-auto pt-3">
+                                    <div class="text-warning fw-bold fs-4 mb-3">Cashback ₹2,000</div>
+                                    <a href="/pages/search.html?type=packages" class="btn btn-outline-warning w-100 fw-semibold">Explore Packages</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-light" id="destinations">
+            <div class="container">
+                <span class="eyebrow">Popular Destinations</span>
+                <h2 class="section-title mt-2">Trending places for your next trip</h2>
+                <div class="row g-4 mt-4">
+                    <!-- Goa -->
+                    <div class="col-lg-3 col-md-6">
+                        <a href="/pages/search.html?type=packages&to=Goa" class="text-decoration-none d-block h-100">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic overflow-hidden bg-white">
+                                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Goa" style="height: 200px; object-fit: cover;">
+                                <div class="card-body p-3">
+                                    <h5 class="card-title fw-bold text-dark mb-1">Goa</h5>
+                                    <p class="card-text text-muted small mb-0"><i class="bi bi-geo-alt-fill text-orange me-1"></i>Beaches and nightlife</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Manali -->
+                    <div class="col-lg-3 col-md-6">
+                        <a href="/pages/search.html?type=packages&to=Manali" class="text-decoration-none d-block h-100">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic overflow-hidden bg-white">
+                                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Manali" style="height: 200px; object-fit: cover;">
+                                <div class="card-body p-3">
+                                    <h5 class="card-title fw-bold text-dark mb-1">Manali</h5>
+                                    <p class="card-text text-muted small mb-0"><i class="bi bi-geo-alt-fill text-orange me-1"></i>Mountain escapes</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Jaipur -->
+                    <div class="col-lg-3 col-md-6">
+                        <a href="/pages/search.html?type=packages&to=Jaipur" class="text-decoration-none d-block h-100">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic overflow-hidden bg-white">
+                                <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Jaipur" style="height: 200px; object-fit: cover;">
+                                <div class="card-body p-3">
+                                    <h5 class="card-title fw-bold text-dark mb-1">Jaipur</h5>
+                                    <p class="card-text text-muted small mb-0"><i class="bi bi-geo-alt-fill text-orange me-1"></i>Royal heritage</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Kerala -->
+                    <div class="col-lg-3 col-md-6">
+                        <a href="/pages/search.html?type=packages&to=Kochi" class="text-decoration-none d-block h-100">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic overflow-hidden bg-white">
+                                <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Kerala" style="height: 200px; object-fit: cover;">
+                                <div class="card-body p-3">
+                                    <h5 class="card-title fw-bold text-dark mb-1">Kerala</h5>
+                                    <p class="card-text text-muted small mb-0"><i class="bi bi-geo-alt-fill text-orange me-1"></i>Backwaters</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <span class="eyebrow">Travel Categories</span>
+                <h2 class="section-title mt-2">Book only what you need</h2>
+                <div class="row g-4 mt-4">
+                    <!-- Flights -->
+                    <div class="col-lg-4 col-md-6">
+                        <a href="/pages/search.html?type=flights" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                                <div class="card-body d-flex flex-column p-4 text-center">
+                                    <div class="icon-box bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                                        <i class="bi bi-airplane fs-3"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-2">Flights</h5>
+                                    <p class="text-muted mb-0">One way, round trip and multi-city bookings.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Trains -->
+                    <div class="col-lg-4 col-md-6">
+                        <a href="/pages/search.html?type=trains" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                                <div class="card-body d-flex flex-column p-4 text-center">
+                                    <div class="icon-box bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                                        <i class="bi bi-train-front fs-3"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-2">Trains</h5>
+                                    <p class="text-muted mb-0">PNR status, seat availability and boarding info.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Buses -->
+                    <div class="col-lg-4 col-md-6">
+                        <a href="/pages/search.html?type=buses" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                                <div class="card-body d-flex flex-column p-4 text-center">
+                                    <div class="icon-box bg-danger-subtle text-danger rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                                        <i class="bi bi-bus-front fs-3"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-2">Buses</h5>
+                                    <p class="text-muted mb-0">Interactive seat map and boarding points.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Hotels -->
+                    <div class="col-lg-4 col-md-6">
+                        <a href="/pages/search.html?type=hotels" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                                <div class="card-body d-flex flex-column p-4 text-center">
+                                    <div class="icon-box bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                                        <i class="bi bi-building fs-3"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-2">Hotels</h5>
+                                    <p class="text-muted mb-0">Rooms, amenities, images and verified reviews.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Packages -->
+                    <div class="col-lg-4 col-md-6">
+                        <a href="/pages/search.html?type=packages" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                                <div class="card-body d-flex flex-column p-4 text-center">
+                                    <div class="icon-box bg-warning-subtle text-warning rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                                        <i class="bi bi-suitcase fs-3"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-2">Packages</h5>
+                                    <p class="text-muted mb-0">Holiday packages and AI itinerary ideas.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Dashboard -->
+                    <div class="col-lg-4 col-md-6">
+                        <a href="/pages/dashboard.html" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                                <div class="card-body d-flex flex-column p-4 text-center">
+                                    <div class="icon-box bg-secondary-subtle text-secondary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                                        <i class="bi bi-person-workspace fs-3"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-2">Dashboard</h5>
+                                    <p class="text-muted mb-0">Manage history, wallet, rewards and support.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-light">
+            <div class="container">
+                <span class="eyebrow">Testimonials</span>
+                <h2 class="section-title mt-2">Travelers like the cleaner flow</h2>
+                <div class="row g-4 mt-4">
+                    <!-- Testimonial 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-3 text-warning">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text text-muted flex-grow-1 fs-6 fst-italic">"Search is quick and the dashboard keeps bookings organized. The entire flow feels incredibly seamless from start to finish."</p>
+                                <div class="d-flex align-items-center mt-3 pt-3 border-top">
+                                    <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px; flex-shrink: 0;">PS</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-0 fw-bold text-dark">Priya Sharma</h6>
+                                        <small class="text-muted">Frequent Traveler</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-3 text-warning">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text text-muted flex-grow-1 fs-6 fst-italic">"The admin panel makes project demos much more realistic. I love how easy it is to manage different aspects of travel."</p>
+                                <div class="d-flex align-items-center mt-3 pt-3 border-top">
+                                    <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px; flex-shrink: 0;">RV</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-0 fw-bold text-dark">Rahul Verma</h6>
+                                        <small class="text-muted">Business Analyst</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 shadow-sm border-0 tilt-card-dynamic bg-white">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-3 text-warning">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="card-text text-muted flex-grow-1 fs-6 fst-italic">"Premium recommendations and rewards feel useful, not noisy. The AI insights specifically helped me plan my weekend getaway perfectly."</p>
+                                <div class="d-flex align-items-center mt-3 pt-3 border-top">
+                                    <div class="bg-danger-subtle text-danger rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px; flex-shrink: 0;">AP</div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-0 fw-bold text-dark">Ananya Patel</h6>
+                                        <small class="text-muted">Holiday Planner</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer py-5 mt-5 bg-dark">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Jaldi<span class="text-orange">Trip</span></h4>
+                    <p class="text-muted-white mb-3">Your trusted partner for fast and easy travel bookings. We help you plan your journey, book essentials, and travel lighter.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-muted-white"><i class="bi bi-twitter-x fs-5"></i></a>
+                        <a href="#" class="text-muted-white"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-muted-white"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5 class="text-white mb-3">Explore</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="#offers" class="text-muted-white text-decoration-none">Offers</a></li>
+                        <li><a href="#destinations" class="text-muted-white text-decoration-none">Destinations</a></li>
+                        <li><a href="/pages/search.html" class="text-muted-white text-decoration-none">Search</a></li>
+                        <li><a href="/pages/login.html" class="text-muted-white text-decoration-none">Login</a></li>
+                        <li><a href="/pages/signup.html" class="text-muted-white text-decoration-none">Signup</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5 class="text-white mb-3">Bookings</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="/pages/search.html?type=flights" class="text-muted-white text-decoration-none">Flights</a></li>
+                        <li><a href="/pages/search.html?type=trains" class="text-muted-white text-decoration-none">Trains</a></li>
+                        <li><a href="/pages/search.html?type=buses" class="text-muted-white text-decoration-none">Buses</a></li>
+                        <li><a href="/pages/search.html?type=hotels" class="text-muted-white text-decoration-none">Hotels</a></li>
+                        <li><a href="/pages/search.html?type=packages" class="text-muted-white text-decoration-none">Packages</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white mb-3">Contact Support</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 text-muted-white mb-0">
+                        <li><i class="bi bi-geo-alt me-2 text-orange"></i> Dhule, Maharashtra, India</li>
+                        <li><i class="bi bi-envelope me-2 text-orange"></i> support@jalditrip.com</li>
+                        <li><i class="bi bi-telephone me-2 text-orange"></i> +91 92844 98031</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted-white mb-0">&copy; 2026 JaldiTrip. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <a href="#" class="text-muted-white text-decoration-none me-3"><small>Privacy Policy</small></a>
+                    <a href="#" class="text-muted-white text-decoration-none"><small>Terms of Service</small></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/home.js"></script>
+    <script src="/assets/js/tilt.js"></script>
+    <script src="/assets/js/chatbot.js"></script>
+</body>
+</html>

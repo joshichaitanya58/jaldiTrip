@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JaldiTrip</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="surface-page admin-page">
+    <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm border-bottom">
+        <div class="container-fluid px-lg-4">
+            <a class="brand" href="/">Jaldi<span>Trip</span></a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a class="btn btn-light border btn-sm fw-bold text-dark" href="/pages/dashboard.html"><i class="bi bi-person"></i> User View</a>
+                <button class="btn btn-orange btn-sm" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-header dashboard-header-admin">
+        <div class="container-fluid px-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-4">
+            <div class="d-flex align-items-center gap-4">
+                <div class="profile-avatar shadow-sm"><i class="bi bi-shield-lock"></i></div>
+                <div>
+                    <h2 class="mb-0 fw-bold text-white">Admin Control Center</h2>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <span class="badge bg-white text-dark text-uppercase tracking-wide px-3 py-2 rounded-pill shadow-sm">Analytics, inventory & operations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 position-relative" style="z-index: 1050;">
+                <button class="btn btn-light text-dark fw-bold shadow-sm" onclick="this.innerHTML='<span class=\'spinner-border spinner-border-sm\'></span> Refreshing...'; setTimeout(() => location.reload(), 300)"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                <button class="btn btn-light text-dark fw-bold shadow-sm" onclick="window.generateReport()"><i class="bi bi-file-earmark-bar-graph"></i> Report</button>
+                <button class="btn border text-white shadow-sm" onclick="window.openBroadcastNotification()"><i class="bi bi-megaphone"></i> Notify</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container-fluid px-lg-4 app-main-space">
+            <div class="admin-grid my-4" id="adminMetrics"></div>
+
+            <div class="row g-4">
+                <div class="col-xl-8">
+                <div class="panel panel-light">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+                            <div>
+                            <h4 class="fw-bold mb-0 text-dark">Management Modules</h4>
+                                <p class="muted-light mb-0">Live controls for every admin domain.</p>
+                            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="live-pill" id="adminLiveStatus"><i class="bi bi-broadcast"></i> Connecting</span>
+                            <input class="form-control bg-light border-0" id="adminModuleSearch" placeholder="Search module..." style="max-width: 250px;">
+                        </div>
+                        </div>
+                        <div class="module-grid mt-3" id="adminModules"></div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                <div class="panel panel-light mb-4">
+                    <h4 class="fw-bold text-dark">Revenue Mix</h4>
+                        <div id="revenueChart" class="mt-3" style="min-height: 250px;"></div>
+                    </div>
+                <div class="panel panel-light">
+                    <h4 class="fw-bold text-dark">Latest Bookings</h4>
+                        <div id="adminBookings" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="panel panel-light mt-4 admin-command-panel">
+                <div class="section-row align-items-end">
+                    <div>
+                        <h4 class="fw-bold mb-1 text-dark">Operations Workspace</h4>
+                        <p class="muted mb-0" id="adminWorkspaceSubtitle">Choose any module to manage live records and actions.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 admin-filter-strip">
+                        <input class="form-control bg-light border-0" id="adminGlobalSearch" placeholder="Search users/bookings...">
+                        <select class="form-select bg-light border-0" id="adminBookingStatusFilter">
+                            <option value="">All booking status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancel_requested">Cancel requested</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <select class="form-select bg-light border-0" id="adminUserRoleFilter">
+                            <option value="">All roles</option>
+                            <option value="guest">Guest</option>
+                            <option value="user">User</option>
+                            <option value="premium">Premium</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="adminWorkspace" class="admin-workspace mt-4"></div>
+            </section>
+    </main>
+    <script src="/assets/js/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Fallbacks in case they aren't defined in admin.js
+        window.generateReport = window.generateReport || function() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Generating Report...',
+                text: 'Your report is being compiled and will be ready for download shortly.',
+                confirmButtonColor: '#f97316'
+            });
+        };
+
+        window.openBroadcastNotification = window.openBroadcastNotification || function() {
+            Swal.fire({
+                title: '<i class="bi bi-megaphone text-primary me-2"></i>Send Broadcast',
+                input: 'textarea',
+                inputPlaceholder: 'Type your notification message here...',
+                showCancelButton: true,
+                confirmButtonText: 'Send to All Users',
+                confirmButtonColor: '#f97316',
+                preConfirm: (text) => {
+                    if (!text) Swal.showValidationMessage('Message cannot be empty');
+                    return text;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) Swal.fire('Broadcast Sent!', 'Notification has been pushed to all users.', 'success');
+            });
+        };
+    </script>
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

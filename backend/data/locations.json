@@ -1,0 +1,57 @@
+{
+  "savedAt": 1779865756804,
+  "data": {
+    "flights": [
+      { "city": "Mumbai", "code": "BOM", "location": "Chhatrapati Shivaji Maharaj International Airport", "kind": "airport" },
+      { "city": "Delhi", "code": "DEL", "location": "Indira Gandhi International Airport", "kind": "airport" },
+      { "city": "Bengaluru", "code": "BLR", "location": "Kempegowda International Airport", "kind": "airport" },
+      { "city": "Hyderabad", "code": "HYD", "location": "Rajiv Gandhi International Airport", "kind": "airport" },
+      { "city": "Chennai", "code": "MAA", "location": "Chennai International Airport", "kind": "airport" },
+      { "city": "Kolkata", "code": "CCU", "location": "Netaji Subhas Chandra Bose International Airport", "kind": "airport" },
+      { "city": "Pune", "code": "PNQ", "location": "Pune Airport", "kind": "airport" },
+      { "city": "Ahmedabad", "code": "AMD", "location": "Sardar Vallabhbhai Patel International Airport", "kind": "airport" },
+      { "city": "Goa", "code": "GOX", "location": "Manohar International Airport", "kind": "airport" },
+      { "city": "Jaipur", "code": "JAI", "location": "Jaipur International Airport", "kind": "airport" }
+    ],
+    "trains": [
+      { "city": "New Delhi", "code": "NDLS", "location": "New Delhi Railway Station", "kind": "railway_station" },
+      { "city": "Mumbai Central", "code": "MMCT", "location": "Mumbai Central Railway Station", "kind": "railway_station" },
+      { "city": "Bengaluru", "code": "SBC", "location": "KSR Bengaluru City Junction", "kind": "railway_station" },
+      { "city": "Hyderabad", "code": "HYB", "location": "Hyderabad Deccan Nampally", "kind": "railway_station" },
+      { "city": "Chennai", "code": "MAS", "location": "MGR Chennai Central", "kind": "railway_station" },
+      { "city": "Kolkata", "code": "HWH", "location": "Howrah Junction", "kind": "railway_station" },
+      { "city": "Pune", "code": "PUNE", "location": "Pune Junction", "kind": "railway_station" },
+      { "city": "Ahmedabad", "code": "ADI", "location": "Ahmedabad Junction", "kind": "railway_station" },
+      { "city": "Jaipur", "code": "JP", "location": "Jaipur Junction", "kind": "railway_station" }
+    ],
+    "buses": [
+      { "city": "Delhi", "code": "DEL-ISBT", "location": "Kashmere Gate ISBT", "kind": "bus_terminal" },
+      { "city": "Mumbai", "code": "MUM-BCT", "location": "Mumbai Central Bus Terminal", "kind": "bus_terminal" },
+      { "city": "Bengaluru", "code": "BLR-MJST", "location": "Kempegowda Bus Station Majestic", "kind": "bus_terminal" },
+      { "city": "Hyderabad", "code": "HYD-MGBS", "location": "Mahatma Gandhi Bus Station", "kind": "bus_terminal" },
+      { "city": "Chennai", "code": "CHN-CMBT", "location": "Chennai Mofussil Bus Terminus", "kind": "bus_terminal" },
+      { "city": "Pune", "code": "PUNE-SWG", "location": "Swargate Bus Stand", "kind": "bus_terminal" },
+      { "city": "Goa", "code": "GOA-PNJ", "location": "Panaji Kadamba Bus Stand", "kind": "bus_terminal" },
+      { "city": "Jaipur", "code": "JAI-SND", "location": "Sindhi Camp Bus Stand", "kind": "bus_terminal" },
+      { "city": "Ahmedabad", "code": "AMD-GITA", "location": "Gita Mandir Bus Terminal", "kind": "bus_terminal" }
+    ],
+    "hotels": [
+      { "city": "Delhi", "code": "DEL-HOTELS", "location": "Delhi NCR", "kind": "city" },
+      { "city": "Mumbai", "code": "MUM-HOTELS", "location": "Mumbai", "kind": "city" },
+      { "city": "Bengaluru", "code": "BLR-HOTELS", "location": "Bengaluru", "kind": "city" },
+      { "city": "Hyderabad", "code": "HYD-HOTELS", "location": "Hyderabad", "kind": "city" },
+      { "city": "Chennai", "code": "CHN-HOTELS", "location": "Chennai", "kind": "city" },
+      { "city": "Goa", "code": "GOA-HOTELS", "location": "Goa", "kind": "city" },
+      { "city": "Jaipur", "code": "JAI-HOTELS", "location": "Jaipur", "kind": "city" },
+      { "city": "Kerala", "code": "KER-HOTELS", "location": "Kerala", "kind": "city" }
+    ],
+    "packages": [
+      { "city": "Goa", "code": "PK-GOA", "location": "Beach holidays", "kind": "destination" },
+      { "city": "Kerala", "code": "PK-KERALA", "location": "Backwater circuit", "kind": "destination" },
+      { "city": "Jaipur", "code": "PK-JAIPUR", "location": "Heritage escape", "kind": "destination" },
+      { "city": "Manali", "code": "PK-MANALI", "location": "Mountain getaway", "kind": "destination" },
+      { "city": "Dubai", "code": "PK-DUBAI", "location": "International package", "kind": "destination" },
+      { "city": "Singapore", "code": "PK-SINGAPORE", "location": "Family holiday", "kind": "destination" }
+    ]
+  }
+}
